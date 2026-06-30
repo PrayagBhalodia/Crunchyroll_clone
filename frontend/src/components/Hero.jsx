@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import HeroDescriptions from './HeroDescriptions';
+import { jikanQueue } from '../jikanQueue';
 
 export default function Hero() {
 
@@ -12,8 +13,7 @@ export default function Hero() {
         const fetchTrending = async () => {
             try {
                 let url = "https://api.jikan.moe/v4/top/anime?type=tv&filter=bypopularity&filter=airing&limit=10";
-                let response = await fetch(url);
-                let data = await response.json();
+                let data = await jikanQueue.enqueue(url);
                 setTrendingAnime(data.data);
 
             }
@@ -46,7 +46,7 @@ export default function Hero() {
     }, [trendingAnime.length , isTrailerOpen]);
 
     if (trendingAnime.length === 0) {
-        return <div style={{ color: 'white' }}>Loading ...</div>;
+        return <></>;
     }
 
     const currentAnime = trendingAnime[currentIndex];

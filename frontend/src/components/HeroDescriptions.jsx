@@ -1,5 +1,6 @@
 import React from 'react'
 import Watchlist from './Watchlist'
+import PlayBtn from './PlayBtn';
 
 export default function HeroDescriptions(props) {
     const cleanSynopsis = props.currentAnime.synopsis ? props.currentAnime.synopsis.split(/\[|\(/)[0].trim() : "No synopsis available.";
@@ -34,32 +35,12 @@ export default function HeroDescriptions(props) {
                                     className='watchNow-btn align-center g-10'
                                     onClick={() => (props.setIsTrailerOpen(true))}
                                 >
-                                    <svg
-                                        fill="#000000"
-                                        width="35"
-                                        height="35"
-                                        viewBox="0 0 512 512"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <g>
-                                            <path className="st0" d="M256,0C114.625,0,0,114.625,0,256c0,141.374,114.625,256,256,256c141.374,0,256-114.626,256-256 C512,114.625,397.374,0,256,0z M351.062,258.898l-144,85.945c-1.031,0.626-2.344,0.657-3.406,0.031 c-1.031-0.594-1.687-1.702-1.687-2.937v-85.946v-85.946c0-1.218,0.656-2.343,1.687-2.938c1.062-0.609,2.375-0.578,3.406,0.031 l144,85.962c1.031,0.586,1.641,1.718,1.641,2.89C352.703,257.187,352.094,258.297,351.062,258.898z" />
-                                        </g>
-                                    </svg>
+                                    <PlayBtn fill='#000000'/>
                                     Trailer
                                 </button>
                             }
                             <button className='watchNow-btn align-center g-10'>
-                                <svg
-                                    fill="#000000"
-                                    width="35"
-                                    height="35"
-                                    viewBox="0 0 512 512"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <g>
-                                        <path className="st0" d="M256,0C114.625,0,0,114.625,0,256c0,141.374,114.625,256,256,256c141.374,0,256-114.626,256-256 C512,114.625,397.374,0,256,0z M351.062,258.898l-144,85.945c-1.031,0.626-2.344,0.657-3.406,0.031 c-1.031-0.594-1.687-1.702-1.687-2.937v-85.946v-85.946c0-1.218,0.656-2.343,1.687-2.938c1.062-0.609,2.375-0.578,3.406,0.031 l144,85.962c1.031,0.586,1.641,1.718,1.641,2.89C352.703,257.187,352.094,258.297,351.062,258.898z" />
-                                    </g>
-                                </svg>
+                                <PlayBtn fill={'#000000'}/>
                                 Start Watching
                             </button>
                             <Watchlist text={'Add to WatchList'} />
