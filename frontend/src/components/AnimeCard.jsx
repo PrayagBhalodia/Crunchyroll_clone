@@ -7,21 +7,25 @@ export default function AnimeCard(props) {
     const scored_by_fun = (x) => {
         if (!x) return "0"
 
-        if (x>=1000000){
+        if (x >= 1000000) {
             return (x / 1000000).toFixed(2) + 'M';;
         }
-        else if(x>=1000){
+        else if (x >= 1000) {
             return (x / 1000).toFixed(2) + 'K';
         }
-        else{
+        else {
             return x;
         }
     }
 
+    const displayTitle = props.anime.title_english || props.anime.title;
+
     return (
         <>
             <div className='anime-card'>
-                <img className='anime-card-image' src={props.anime.images.jpg.large_image_url} alt={props.anime.title} />
+                <div className='anime-card-image-wrapper'>
+                    <img className='anime-card-image' src={props.anime.images.jpg.large_image_url} alt={props.anime.title} />
+                </div>
                 <div className="anime-card-description flex" style={{ flexDirection: 'column', justifyContent: 'space-between', color: 'white' }}>
                     <div>
                         <span>{props.anime.title_english}</span>
@@ -39,10 +43,11 @@ export default function AnimeCard(props) {
                         <div className='anime-card-description-detail'>{props.anime.synopsis}</div>
                     </div>
                     <div className='flex g-10'>
-                        <PlayBtn fill={'#F47521'} size={"50"}/>
-                        <Watchlist size={"50"}/>
+                        <PlayBtn fill={'#F47521'} size={"50"} />
+                        <Watchlist size={"50"} />
                     </div>
                 </div>
+                <h3 className="anime-card-bottom-title">{displayTitle}</h3>
             </div>
 
         </>

@@ -5,15 +5,15 @@ import { jikanQueue } from '../jikanQueue';
 export default function AnimeGrid(props) {
 
     const [list, setList] = useState([]);
-    const [index,setIndex] = useState(0);
-    
+    const [index, setIndex] = useState(0);
+
     useEffect(() => {
         const fetchData = async () => {
             try {
                 let data = await jikanQueue.enqueue(props.url);
                 setList(data.data);
             }
-            catch(error){
+            catch (error) {
                 console.error("Error fetching anime:", error);
             }
         }
@@ -24,13 +24,50 @@ export default function AnimeGrid(props) {
         return <></>;
     }
 
+    const handleLeftClick = () => {
+        setIndex(index - 5);
+    };
+
+    const handleRightClick = () => {
+        setIndex(index + 5);
+    };
+
     return (
-        <div className='flex m-30 g-30'>
-            <AnimeCard anime={list[index]}/>
-            <AnimeCard anime={list[index+1]}/>
-            <AnimeCard anime={list[index+2]}/>
-            <AnimeCard anime={list[index+3]}/>
-            <AnimeCard anime={list[index+4]}/>
+        <div style={{ position: 'relative', overflow: 'hidden', padding: '20px 0' }} >
+
+            {index > 0 &&
+                <button className='left-right-btn' style={{ left: '0' }} onClick={handleLeftClick}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 16 16">
+                        <path fillRule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
+                    </svg>
+                </button>
+            }
+
+            {index > 0 && (
+                <div className="peeking-card-wrapper" style={{ left: '-15%' }}>
+                    <AnimeCard anime={list[index - 1]} />
+                </div>
+            )}
+
+            <div className='flex g-30' style={{ justifyContent: 'center', alignItems: 'center' }}>
+                {list.slice(index, index + 5).map((anime) => (
+                    <AnimeCard key={anime.mal_id} anime={anime} />
+                ))}
+            </div>
+
+            {index + 5 < list.length && (
+                <div className="peeking-card-wrapper" style={{ right: '-97.5%' }}>
+                    <AnimeCard anime={list[index + 5]} />
+                </div>
+            )}
+
+            {index + 5 < list.length &&
+                <button className='left-right-btn' style={{ right: '0' }} onClick={handleRightClick}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 16 16">
+                        <path fillRule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708" />
+                    </svg>
+                </button>
+            }
         </div>
     )
 }

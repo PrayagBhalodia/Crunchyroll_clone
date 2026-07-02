@@ -158,12 +158,18 @@
 }
 
 .anime-card {
-    width: 18.5%;
-    aspect-ratio: 2/3;
+    width: 17.5%;
     flex: 0 0 auto;
     cursor: pointer;
     transition: transform 0.2s ease-in;
     position: relative; 
+    border-radius: 20px;
+}
+
+.anime-card-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2/3;
     overflow: hidden; 
     border-radius: 10px;
 }
@@ -177,7 +183,6 @@
 
 .anime-card:hover {
     transform: scale(1.04);
-    background-color: black;
 }
 
 .anime-card-description {
@@ -208,4 +213,46 @@
     line-clamp: 6;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+.anime-card-bottom-title {
+    color: white;
+    font-size: 16px;
+    margin-top: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+
+.left-right-btn {
+    background-color: rgba(0, 0, 0, 0);
+    cursor: pointer;
+    border: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.left-right-btn:hover {
+    background-color: rgba(10, 10, 10, 0.2); 
+    transform: scale(1.05);
+}
+
+.peeking-card-wrapper {
+    width: 100%;
+    flex: 0 0 auto;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.35;
+    filter: blur(2px);
+    z-index: 1;
+    pointer-events: none;
 }
