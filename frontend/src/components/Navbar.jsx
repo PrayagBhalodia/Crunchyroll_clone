@@ -24,7 +24,7 @@ export default function Navbar(props) {
           <div className='flex g-30 px-10'>
             <Watch2Gether />
             <Random/>
-            <Watchlist text={'WatchList'}/>
+            <Watchlist text={'My WatchList'}/>
           </div>
         </div>
 

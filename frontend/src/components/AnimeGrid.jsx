@@ -43,11 +43,11 @@ export default function AnimeGrid(props) {
                     </svg>
                 </button>
 
-                {index > 0 && (
-                    <div className="peeking-card-wrapper" style={{ left: '-15%' }}>
-                        <AnimeCard anime={list[index - 1]} />
-                    </div>
-                )}
+
+                <div className="peeking-card-wrapper" style={{ left: '-15%' }}>
+                    <AnimeCard anime={list[(index - 1 + list.length) % list.length]} />
+                </div>
+
 
                 <div className='flex g-30' style={{ justifyContent: 'center', alignItems: 'center' }}>
                     {list.slice(index, index + 5).map((anime) => (
@@ -55,11 +55,11 @@ export default function AnimeGrid(props) {
                     ))}
                 </div>
 
-                {index + 5 < list.length && (
-                    <div className="peeking-card-wrapper" style={{ right: '-97.5%' }}>
-                        <AnimeCard anime={list[index + 5]} />
-                    </div>
-                )}
+
+                <div className="peeking-card-wrapper" style={{ right: '-97.5%' }}>
+                    <AnimeCard anime={list[(index + 5 + list.length) % list.length]} />
+                </div>
+
 
                 <button className='left-right-btn' style={{ right: '0' }} onClick={handleRightClick}>
                     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 16 16">

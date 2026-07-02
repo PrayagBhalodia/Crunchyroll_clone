@@ -3,11 +3,38 @@
 
 body{
     background-color: black;
+    color: white;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
     font-family: 'Poppins', 'sans-serif';
 }
 
 *{
     margin:0px;
+}
+
+/* Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 8px;
+  border: 2px solid #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4922a;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #353535 #1a1a2e;
 }
 
 .p-10{
@@ -39,6 +66,11 @@ body{
 .align-center{
     display:flex;
     align-items:center;
+}
+
+.justify-center{
+    display:flex;
+    justify-content:center;
 }
 
 .container{

@@ -256,3 +256,12 @@
     z-index: 1;
     pointer-events: none;
 }
+
+.AnimeBannerBackground{
+    width: 100%; 
+    height: 70vh;
+    position:absolute;
+    object-fit: cover; 
+    filter: brightness(0.15);
+    z-index: -10;
+}
