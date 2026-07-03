@@ -3,11 +3,11 @@ import React from 'react'
 export default function Watchlist(props) {
 
     const size = props.size || "35"
-
+    const fill = props.fill || "#F47521"
     return (
         <div className="nav-img">
             <svg
-                fill="#F47521"
+                fill={fill}
                 height={size}
                 width={size}
                 viewBox="0 0 24 24"

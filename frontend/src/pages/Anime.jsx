@@ -1,10 +1,13 @@
-import React from 'react'
+import React , { useState } from 'react'
 import AnimeBanner from '../components/AnimeBanner'
 
-export default function Anime() {
+export default function Anime(props) {
+
+    const [isTrailerOpen,setIsTrailerOpen] = useState(false);
+
     return (
         <>
-            <AnimeBanner/>
+            <AnimeBanner anime = {props.anime} setIsTrailerOpen={setIsTrailerOpen} isTrailerOpen={isTrailerOpen}/>
         </>
     )
 }

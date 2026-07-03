@@ -55,6 +55,10 @@ body{
 .m-30{
     margin: 30px;
 }
+.my-10{
+    margin-top:10px;
+    margin-bottom:10px;
+}
 .g-30{
     gap:30px;
 }
