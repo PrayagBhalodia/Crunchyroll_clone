@@ -1,9 +1,12 @@
 import React from 'react'
 import PlayBtn from './PlayBtn'
 import Watchlist from './Watchlist'
+import { useNavigate } from 'react-router-dom';
 
 export default function AnimeCard(props) {
 
+    const navigate = useNavigate() ;
+    
     const scored_by_fun = (x) => {
         if (!x) return "0"
 
@@ -22,7 +25,7 @@ export default function AnimeCard(props) {
 
     return (
         <>
-            <div className='anime-card'>
+            <div className='anime-card' onClick={() => navigate(`/anime/${props.anime.mal_id}`)} style={{overflow:'hidden'}}>
                 <div className='anime-card-image-wrapper'>
                     <img className='anime-card-image' src={props.anime.images.jpg.large_image_url} alt={props.anime.title} />
                 </div>

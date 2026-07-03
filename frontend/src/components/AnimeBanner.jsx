@@ -14,7 +14,7 @@ export default function AnimeBanner(props) {
         <div>
             <img src={bannerImage} className='AnimeBannerBackground' alt="Anime Banner Background" />
 
-            <div className="flex align-center" style={{ marginTop: '5vh', height: '70vh', justifyContent: 'space-around' }} >
+            <div className="flex align-center g-30" style={{ marginTop: '5vh', height: '70vh', justifyContent: 'space-around' }} >
                 <div className="flex g-30 align-center justify-center" style={{ flexDirection: 'column', justifyContent: 'start' }}>
                     <div style={{ boxShadow: '0px 0px 20px rgba(0,0,0,0.5)' ,height: '100%' }}>
                         <img style ={{ borderRadius: '20px' }} src={props.anime.images.jpg.large_image_url} alt={title} />
