@@ -2,7 +2,7 @@ import React from 'react'
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Anime from './pages/Anime';
-import WatchList from './components/WatchList';
+import WatchList from './pages/WatchList';
 import {
   BrowserRouter as Router,
   Routes,

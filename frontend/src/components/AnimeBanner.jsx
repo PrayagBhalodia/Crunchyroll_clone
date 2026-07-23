@@ -48,10 +48,11 @@ export default function AnimeBanner({ anime, isTrailerOpen, setIsTrailerOpen }) 
                             <PlayBtn fill={'black'} />
                             Watch Now
                         </button>
-                        <button className="animeBanner-btn">
-                            <WatchlistBtn fill={'black'} />
-                            Add to Watchlist
-                        </button>
+                        <WatchlistBtn
+                            dropdown
+                            anime={anime}
+                            text={'Add to Watchlist'}
+                        />
                     </div>
                 </div>
 

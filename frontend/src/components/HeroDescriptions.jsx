@@ -2,7 +2,7 @@ import React from 'react'
 import WatchlistBtn from './WatchlistBtn'
 import PlayBtn from './PlayBtn';
 
-export default function HeroDescriptions({ currentAnime, isTrailerOpen, setIsTrailerOpen }) {
+export default function HeroDescriptions({ currentAnime, isTrailerOpen, setIsTrailerOpen, onMenuToggle }) {
     const attributes = currentAnime.attributes;
     const cleanSynopsis = attributes.synopsis ? attributes.synopsis.split(/\[|\(/)[0].trim() : "No synopsis available.";
     const trailerUrl = attributes.youtubeVideoId ? `https://www.youtube.com/embed/${attributes.youtubeVideoId}` : null;
@@ -35,12 +35,17 @@ export default function HeroDescriptions({ currentAnime, isTrailerOpen, setIsTra
                                 <PlayBtn fill={'#000000'} />
                                 Start Watching
                             </button>
-                            <WatchlistBtn text={'Add to WatchList'} />
+                            <WatchlistBtn
+                                dropdown
+                                anime={currentAnime}
+                                text={'Add to WatchList'}
+                                onMenuToggle={onMenuToggle}
+                            />
                         </div>
                     </div>
                 </div>
                 <div className='hero-image-container'>
-                    <img className='hero-image' src={attributes.posterImage?.medium} alt={attributes.canonicalTitle} />
+                    <img className='hero-image' src={attributes.posterImage?.large} alt={attributes.canonicalTitle} />
                 </div>
             </div>
             {isTrailerOpen && (

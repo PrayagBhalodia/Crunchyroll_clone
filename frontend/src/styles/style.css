@@ -454,3 +454,209 @@
     display: block;
     cursor: pointer;
 }
+
+/* Watchlist dropdown menu */
+.watchlist-menu-wrapper {
+    position: relative;
+    display: inline-flex;
+}
+
+/* Hero bookmark label — orange like the icon (scoped to .nav-img so the
+   banner pill's label, which sits on orange, is left untouched). */
+.nav-img .watchlist-btn-label {
+    color: #F47521;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.watchlist-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 500;
+    min-width: 200px;
+    list-style: none;
+    margin: 0;
+    padding: 8px 0;
+    background-color: #1a1818;
+    border: 1px solid #2b2525;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.watchlist-menu-right {
+    left: auto;
+    right: 0;
+}
+
+.watchlist-menu-item {
+    padding: 10px 18px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.watchlist-menu-item:hover {
+    background-color: #F47521;
+    color: black;
+}
+
+.watchlist-menu-item.is-active {
+    color: #F47521;
+    font-weight: 600;
+}
+
+.watchlist-menu-item.is-active:hover {
+    color: black;
+}
+
+.watchlist-menu-divider {
+    height: 1px;
+    margin: 8px 0;
+    background-color: #3a3434;
+}
+
+.watchlist-menu-remove {
+    color: #ff6b6b;
+}
+
+.watchlist-menu-remove:hover {
+    background-color: #ff6b6b;
+    color: black;
+}
+
+/* Watchlist page */
+.watchlist-page {
+    padding: 40px 5vw 80px;
+    min-height: 80vh;
+}
+
+.watchlist-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.watchlist-filter {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2b2525;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.watchlist-filter:hover {
+    transform: scale(1.05);
+}
+
+.watchlist-filter.is-active {
+    background-color: #F47521;
+    color: black;
+}
+
+.watchlist-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.watchlist-card {
+    width: 180px;
+    position: relative;
+}
+
+.watchlist-card-poster {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2/3;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.watchlist-card-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.watchlist-card-poster:hover img {
+    transform: scale(1.05);
+}
+
+.watchlist-card-badge {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.watchlist-card-menu-wrapper {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+.watchlist-card-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: white;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.watchlist-card-menu:hover {
+    background-color: #F47521;
+    color: black;
+}
+
+.watchlist-card-title {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.watchlist-card-meta {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+    color: rgb(195, 188, 188);
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.watchlist-card-dot {
+    color: #F47521;
+}
+
+.watchlist-empty {
+    text-align: center;
+    color: rgb(195, 188, 188);
+    font-size: 18px;
+    margin-top: 60px;
+}

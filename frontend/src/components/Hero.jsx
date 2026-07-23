@@ -8,6 +8,7 @@ export default function Hero() {
     const [trendingAnime, setTrendingAnime] = useState([]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isTrailerOpen, setIsTrailerOpen] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     useEffect(() => {
         const fetchTrending = async () => {
@@ -25,7 +26,7 @@ export default function Hero() {
     }, []);
 
     useEffect(() => {
-        if (trendingAnime.length === 0 || isTrailerOpen) return;
+        if (trendingAnime.length === 0 || isTrailerOpen || isMenuOpen) return;
 
         const timer = setInterval(() => {
             setCurrentIndex((prevIndex) => {
@@ -43,7 +44,7 @@ export default function Hero() {
             clearInterval(timer);
         };
 
-    }, [trendingAnime.length , isTrailerOpen]);
+    }, [trendingAnime.length , isTrailerOpen, isMenuOpen]);
 
     if (trendingAnime.length === 0) {
         return <></>;
@@ -52,9 +53,10 @@ export default function Hero() {
     const currentAnime = trendingAnime[currentIndex];
 
     return (
-        <HeroDescriptions 
+        <HeroDescriptions
         currentAnime={currentAnime}
-        isTrailerOpen={isTrailerOpen} 
-        setIsTrailerOpen={setIsTrailerOpen}/>
+        isTrailerOpen={isTrailerOpen}
+        setIsTrailerOpen={setIsTrailerOpen}
+        onMenuToggle={setIsMenuOpen}/>
     )
 }
