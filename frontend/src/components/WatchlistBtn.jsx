@@ -1,6 +1,6 @@
 import React from 'react'
 
-export default function Watchlist(props) {
+export default function WatchlistBtn(props) {
 
     const size = props.size || "35"
     const fill = props.fill || "#F47521"

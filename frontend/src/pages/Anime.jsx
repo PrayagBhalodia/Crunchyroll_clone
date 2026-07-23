@@ -1,33 +1,51 @@
 import React, { useState, useEffect } from 'react'
-import { jikanQueue } from '../jikanQueue';
-import { useParams ,useNavigate } from 'react-router-dom';
+import { kitsuClient } from '../kitsuClient';
+import { useParams, useNavigate } from 'react-router-dom';
 import AnimeBanner from '../components/AnimeBanner'
 import AnimeCard from '../components/AnimeCard'
 import PlayBtn from '../components/PlayBtn';
-import Watchlist from '../components/Watchlist';
+import WatchlistBtn from '../components/WatchlistBtn';
+
+const RECOMMENDED_URL = '/anime?sort=-userCount&page[limit]=20';
+const POPULAR_AIRING_URL = '/anime?filter[status]=current&sort=popularityRank&page[limit]=10';
+
+function PopularAiringItem({ anime }) {
+    const navigate = useNavigate();
+    const attributes = anime.attributes;
+    const title = attributes.titles?.en || attributes.canonicalTitle;
+    const goToAnime = () => navigate(`/anime/${anime.id}`);
+
+    return (
+        <div className='popular-airing-item'>
+            <img className='popular-airing-img' src={attributes.posterImage?.small} alt={title} onClick={goToAnime} />
+            <div className='flex' style={{ flexDirection: 'column', justifyContent: 'space-between' }}>
+                <span onClick={goToAnime}>{title}</span>
+                <div className='flex g-10 align-center'>
+                    <PlayBtn />
+                    <WatchlistBtn />
+                </div>
+            </div>
+        </div>
+    );
+}
 
 export default function Anime() {
 
-    const navigate = useNavigate() ;
     const { id } = useParams();
     const [targetAnime, setTargetAnime] = useState(null);
-
+    const [recommended, setRecommended] = useState([]);
+    const [popularAiring, setPopularAiring] = useState([]);
     const [isTrailerOpen, setIsTrailerOpen] = useState(false);
-    const [list, setList] = useState([]);
-    const [list2, setList2] = useState([]);
-
-    const url = `https://api.jikan.moe/v4/top/anime?&filter=favorite&limit=25`;
-    const url2 = `https://api.jikan.moe/v4/anime?type=tv&status=airing&order_by=popularity&limit=10`;
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                let targetData = await jikanQueue.enqueue(`https://api.jikan.moe/v4/anime/${id}/full`);
+                const targetData = await kitsuClient.enqueue(`/anime/${id}?include=categories,animeProductions.producer`);
                 setTargetAnime(targetData.data);
-                let data = await jikanQueue.enqueue(url);
-                setList(data.data);
-                let data2 = await jikanQueue.enqueue(url2);
-                setList2(data2.data);
+                const recommendedData = await kitsuClient.enqueue(RECOMMENDED_URL);
+                setRecommended(recommendedData.data);
+                const popularAiringData = await kitsuClient.enqueue(POPULAR_AIRING_URL);
+                setPopularAiring(popularAiringData.data);
             }
             catch (error) {
                 console.error("Error fetching anime:", error);
@@ -35,11 +53,11 @@ export default function Anime() {
         }
         fetchData();
         window.scrollTo(0, 0);
-    }, [id,url, url2]);
+    }, [id]);
 
     if (!targetAnime) {
         return (
-            <div className="flex align-center justify-center" style={{ height: '100vh', color: '#F47521', fontSize: '2rem' }}>
+            <div className="loading-screen flex align-center justify-center">
                 Loading Anime Data...
             </div>
         );
@@ -48,48 +66,21 @@ export default function Anime() {
     return (
         <>
             <AnimeBanner anime={targetAnime} setIsTrailerOpen={setIsTrailerOpen} isTrailerOpen={isTrailerOpen} />
-            <div className='flex' style={{ marginTop: '50px' }}>
-                <div style={{ width: '75%' }}>
-                    <h2 style={{ marginLeft: '4vw', marginBottom: '40px' }}>Recommended For You</h2>
-                    <div className='flex g-30' style={{ flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
-                        {list.map((anime) => (
-                            <AnimeCard key={anime.mal_id} anime={anime} />
+            <div className='anime-page flex'>
+                <div className='recommended-section'>
+                    <h2 className='recommended-heading'>Recommended For You</h2>
+                    <div className='recommended-grid flex g-30'>
+                        {recommended.map((anime) => (
+                            <AnimeCard key={anime.id} anime={anime} />
                         ))}
                     </div>
                 </div>
-                <div style={{ width: '25%', padding: '10px', borderRadius: '20px', marginRight: '3vw' }}>
-                    <h4 style={{ marginLeft: '4vw', marginTop: '20px' }}>Most Popular Airings</h4>
-                    <div className='flex g-30 my-10' style={{ borderRadius: '20px', padding: '30px', flexDirection: 'column', backgroundColor: '#1a1818' }}>
-                        {list2.slice(0, 9).map((anime) => (
-                            <div style={{ borderBottom: '1px solid grey' }} key={anime.mal_id} >
-                                <div className='flex g-30 ' style={{ height: '18vh', paddingBottom: '40px', borderBottom: '1px solid grey' }}>
-                                    <img style={{ width: '6vw', aspectRatio: '2/3', objectFit: 'cover', display: 'block' }}
-                                        src={anime.images.jpg.image_url} alt={anime.english_title || anime.title} 
-                                        onClick={() => navigate(`/anime/${anime.mal_id}`)}/>
-                                    <div className='flex' style={{ flexDirection: 'column', justifyContent: 'space-between' }}>
-                                        <span onClick={() => navigate(`/anime/${anime.mal_id}`)}>{anime.english_title || anime.title}</span>
-                                        <div className='flex g-10' style={{ justifyContent: 'start', alignItems: 'center' }}>
-                                            <PlayBtn />
-                                            <Watchlist />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                <div className='popular-airing-panel'>
+                    <h4 className='popular-airing-heading'>Most Popular Airings</h4>
+                    <div className='popular-airing-list flex g-30 my-10'>
+                        {popularAiring.slice(0, 10).map((anime) => (
+                            <PopularAiringItem key={anime.id} anime={anime} />
                         ))}
-                        {list2.length>0 && <div>
-                            <div className='flex g-30 ' style={{ height: '18vh', paddingBottom: '40px'}}>
-                                <img style={{ width: '6vw', aspectRatio: '2/3', objectFit: 'cover', display: 'block' }}
-                                    src={list2[9].images.jpg.image_url} alt={list2[9].english_title || list2[9].title} 
-                                    onClick={() => navigate(`/anime/${list2[9].mal_id}`)}/>
-                                <div className='flex' style={{ flexDirection: 'column', justifyContent: 'space-between' }}>
-                                    <span onClick={() => navigate(`/anime/${list2[9].mal_id}`)} >{list2[9].english_title || list2[9].title}</span>
-                                    <div className='flex g-10' style={{ justifyContent: 'start', alignItems: 'center' }}>
-                                        <PlayBtn />
-                                        <Watchlist />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>}
                     </div>
                 </div>
             </div>

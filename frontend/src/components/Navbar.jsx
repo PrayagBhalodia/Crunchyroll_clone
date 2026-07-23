@@ -3,13 +3,13 @@ import Logo from './Logo'
 import Search from './Search'
 import Watch2Gether from './Watch2Gether'
 import Random from './Random'
-import Watchlist from './Watchlist'
+import WatchlistBtn from './WatchlistBtn'
 import Profile from './Profile'
 
 export default function Navbar(props) {
   return (
     <>
-      <div className=' bg-grey flex ' style={{justifyContent:'space-between' , position:'sticky' , top:'0' , zIndex:'1000000000000000000000'}}>
+      <div className='bg-grey flex navbar'>
 
         <div className='flex g-10'>
           <div className='flex g-10'>
@@ -24,7 +24,7 @@ export default function Navbar(props) {
           <div className='flex g-30 px-10'>
             <Watch2Gether />
             <Random/>
-            <Watchlist text={'My WatchList'}/>
+            <WatchlistBtn text={'My WatchList'}/>
           </div>
         </div>
 

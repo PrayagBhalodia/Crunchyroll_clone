@@ -193,7 +193,8 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.85); 
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
     padding: 15px;
     gap: 5px;
     box-sizing: border-box;
@@ -291,4 +292,165 @@
     opacity: 0.8;
     transform: scale(1.05);
     transition: 0.2s;
+}
+
+/* Navbar */
+.navbar {
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Hero */
+.hero-text {
+    width: 65%;
+    color: white;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.hero-heading {
+    padding-top: 20%;
+    margin-left: 20px;
+}
+
+.hero-genres {
+    margin-bottom: 15px;
+    margin-left: 20px;
+}
+
+.genre-pill {
+    background: grey;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 20px;
+}
+
+/* Anime Card */
+.star-icon {
+    width: 20px;
+    height: 20px;
+    margin: 3px 0px;
+}
+
+/* Anime Banner */
+.anime-banner-content {
+    margin-top: 5vh;
+    height: 70vh;
+    justify-content: space-around;
+}
+
+.anime-banner-poster {
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+}
+
+.anime-banner-poster img {
+    border-radius: 20px;
+}
+
+.anime-banner-breadcrumb span {
+    margin: 0 4px;
+}
+
+.anime-banner-title-muted {
+    color: grey;
+}
+
+.anime-banner-synopsis {
+    width: 50vw;
+    text-align: justify;
+}
+
+.anime-banner-meta {
+    margin-right: 8vh;
+    flex-direction: column;
+    height: 100%;
+    align-items: start;
+}
+
+.meta-label {
+    font-weight: bold;
+}
+
+.meta-genres {
+    border-top: 1px solid grey;
+    border-bottom: 1px solid grey;
+    width: 100%;
+}
+
+.genre-tag {
+    margin: 10px 0px;
+    background: #2b2525;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.meta-name {
+    margin: 10px 0px;
+    padding: 10px;
+}
+
+/* Anime Page */
+.loading-screen {
+    height: 100vh;
+    color: #F47521;
+    font-size: 2rem;
+}
+
+.anime-page {
+    margin-top: 50px;
+}
+
+.recommended-section {
+    width: 75%;
+}
+
+.recommended-heading {
+    margin-left: 4vw;
+    margin-bottom: 40px;
+}
+
+.recommended-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.popular-airing-panel {
+    width: 25%;
+    margin-right: 3vw;
+    padding: 10px;
+}
+
+.popular-airing-heading {
+    margin-left: 4vw;
+    margin-top: 20px;
+}
+
+.popular-airing-list {
+    flex-direction: column;
+    background-color: #1a1818;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.popular-airing-item {
+    display: flex;
+    gap: 30px;
+    height: 18vh;
+    padding-bottom: 40px;
+}
+
+.popular-airing-item:not(:last-child) {
+    border-bottom: 1px solid grey;
+}
+
+.popular-airing-img {
+    width: 6vw;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
 }

@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React from 'react'
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Anime from './pages/Anime';
+import WatchList from './components/WatchList';
 import {
   BrowserRouter as Router,
   Routes,
@@ -9,24 +10,18 @@ import {
 } from "react-router-dom";
 
 export default function App() {
-
   return (
-    <>
-      <Router>
-        <div>
-          <Navbar loggedIn={true} />
-          <Routes>
-            <Route path="/login" element={<div>Login Page</div>} />
-            <Route path="/profile" element={<div>Profile Page</div>} />
-            <Route path="/watchlist" element={<div>Watchlist Page</div>} />
-            <Route path="/watch2gether" element={<div>Watch2Gether Page</div>} />
-            <Route path="/random" element={<div>Random Page</div>} />
-            <Route path="/anime/:id" element={<Anime />} />
-            <Route path="/" element={<Home />} />
-          </Routes>
-        </div>
-      </Router>
-    </>
+    <Router>
+      <Navbar loggedIn={true} />
+      <Routes>
+        <Route path="/login" element={<div>Login Page</div>} />
+        <Route path="/profile" element={<div>Profile Page</div>} />
+        <Route path="/watchlist" element={<WatchList />} />
+        <Route path="/watch2gether" element={<div>Watch2Gether Page</div>} />
+        <Route path="/random" element={<div>Random Page</div>} />
+        <Route path="/anime/:id" element={<Anime />} />
+        <Route path="/" element={<Home />} />
+      </Routes>
+    </Router>
   )
 }
-

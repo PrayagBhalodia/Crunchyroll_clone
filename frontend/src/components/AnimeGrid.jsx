@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import AnimeCard from './AnimeCard';
-import { jikanQueue } from '../jikanQueue';
+import { kitsuClient } from '../kitsuClient';
 
 export default function AnimeGrid(props) {
 
@@ -10,7 +10,7 @@ export default function AnimeGrid(props) {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                let data = await jikanQueue.enqueue(props.url);
+                let data = await kitsuClient.enqueue(props.url);
                 setList(data.data);
             }
             catch (error) {
@@ -51,7 +51,7 @@ export default function AnimeGrid(props) {
 
                 <div className='flex g-30' style={{ justifyContent: 'center', alignItems: 'center' }}>
                     {list.slice(index, index + 5).map((anime) => (
-                        <AnimeCard key={anime.mal_id} anime={anime} />
+                        <AnimeCard key={anime.id} anime={anime} />
                     ))}
                 </div>
 

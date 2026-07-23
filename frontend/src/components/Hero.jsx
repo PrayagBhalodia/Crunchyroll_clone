@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import HeroDescriptions from './HeroDescriptions';
-import { jikanQueue } from '../jikanQueue';
+import { kitsuClient } from '../kitsuClient';
 
 export default function Hero() {
 
@@ -12,8 +12,8 @@ export default function Hero() {
     useEffect(() => {
         const fetchTrending = async () => {
             try {
-                let url = "https://api.jikan.moe/v4/top/anime?type=tv&filter=bypopularity&filter=airing&limit=10";
-                let data = await jikanQueue.enqueue(url);
+                let url = "/anime?filter[status]=current&sort=popularityRank&page[limit]=10&include=categories";
+                let data = await kitsuClient.enqueue(url);
                 setTrendingAnime(data.data);
 
             }
