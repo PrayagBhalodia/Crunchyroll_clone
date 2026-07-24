@@ -20,7 +20,6 @@ export default function App() {
         <Route path="/watchlist" element={<WatchList />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/watch2gether" element={<div>Watch2Gether Page</div>} />
-        <Route path="/random" element={<div>Random Page</div>} />
         <Route path="/anime/:id" element={<Anime />} />
         <Route path="/" element={<Home />} />
       </Routes>
